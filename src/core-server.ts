@@ -708,7 +708,7 @@ server.registerTool(
       fs.copyFileSync(csvFile, latestCsvPath);
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
-      console.error(`Warning: failed to save report to ${reportFile}: ${msg}`);
+      console.error(`Warning: failed to save report files: ${msg}`);
     }
 
     // ── Record completed pipeline run ─────────────────────────────────────

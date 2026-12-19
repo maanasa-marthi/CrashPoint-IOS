@@ -165,5 +165,20 @@ export async function cmdVerifyDsym(flags: Record<string, string | boolean>): Pr
     ? `${matches.length} UUID match(es) found. ${mismatches.length > 0 ? `${mismatches.length} mismatch(es).` : "All UUIDs matched."}`
     : `No UUID matches found. Symbolication will likely fail — ensure the correct dSYM for this build is used.`;
 
-  console.log(JSON.stringify({ valid, dsymPath, dsymUuids, crashFileUuids, matches, mismatches, detail }, null, 2));
+  const dsymPathBaseName = path.basename(dsymPath);
+  console.log(
+    JSON.stringify(
+      {
+        valid,
+        dsymPathBaseName,
+        dsymUuidCount: dsymUuids.length,
+        crashUuidCount: crashFileUuids.length,
+        matchCount: matches.length,
+        mismatchCount: mismatches.length,
+        detail
+      },
+      null,
+      2
+    )
+  );
 }
